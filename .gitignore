@@ -1,0 +1,32 @@
+# ===== Internal reference materials (DO NOT publish) =====
+# Amazon Seller Central backend exports & internal docs
+*.pdf
+*.docx
+*.eml
+
+# Draft correspondence & internal notes
+Reply_to_Lukasz_DRAFT.md
+_faq.txt
+_eml_images.py
+_img_*.png
+_img_*.jpg
+
+# Chinese working copy (internal use only — public version is docs/index.html)
+SFP_Seller_Guide.html
+SFP_Seller_Guide_EN.html
+
+# ===== Editor & OS =====
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ===== Kiro workspace =====
+.kiro/
+
+# ===== Python (for _eml_images.py if ever run) =====
+__pycache__/
+*.pyc
+.venv/
+venv/

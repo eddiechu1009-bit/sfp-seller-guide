@@ -1,0 +1,1737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Amazon Seller Fulfilled Prime · Seller Guide</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0F172A; --ink-2:#334155; --muted:#64748B; --subtle:#64748B;
+  --border:#E2E8F0; --border-soft:#F1F5F9;
+  --bg:#FAFAF9; --surface:#FFFFFF;
+  --accent:#B45309; --accent-bg:#FFF7ED;
+  --warn:#C2410C; --warn-bg:#FFF4ED;
+  --font:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",Consolas,monospace;
+  --sidebar-w:260px; --topbar-h:56px;
+  --content-w:720px;
+  --duration:180ms;
+}
+*{box-sizing:border-box}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+html{scroll-behavior:smooth}
+body{
+  margin:0; font-family:var(--font);
+  color:var(--ink); background:var(--bg);
+  line-height:1.8; font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ============ Top bar ============ */
+.topbar{
+  position:fixed; inset:0 0 auto 0; height:var(--topbar-h);
+  background:var(--surface); border-bottom:1px solid var(--border);
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 22px; z-index:50;
+}
+.brand{display:flex; align-items:center; gap:12px}
+.logo{
+  width:30px; height:30px; border-radius:5px;
+  background:var(--ink); color:#fff;
+  display:grid; place-items:center;
+  font:700 11px var(--mono); letter-spacing:.02em;
+}
+.brand h1{font-size:15px; margin:0; font-weight:600}
+.brand .sub{font-size:12px; color:var(--muted); margin-top:-2px}
+
+.top-actions{display:flex; gap:12px; align-items:center}
+.sw{display:flex; align-items:center; gap:8px; font-size:12.5px; color:var(--muted); cursor:pointer; user-select:none}
+.sw input{display:none}
+.sw .dot{
+  width:30px; height:16px; border-radius:999px;
+  background:var(--border); position:relative; transition:background var(--duration);
+}
+.sw .dot::after{
+  content:""; position:absolute; top:2px; left:2px;
+  width:12px; height:12px; border-radius:50%;
+  background:#fff; box-shadow:0 1px 2px rgba(0,0,0,.15);
+  transition:left var(--duration);
+}
+.sw input:checked + .dot{background:var(--accent)}
+.sw input:checked + .dot::after{left:16px}
+
+.m-toggle{display:none; background:transparent; border:none; cursor:pointer; padding:6px; color:var(--ink-2)}
+@media (max-width:860px){.m-toggle{display:inline-flex}}
+
+/* ============ Layout ============ */
+.wrap{
+  display:grid;
+  grid-template-columns:var(--sidebar-w) minmax(0,1fr);
+  min-height:100vh;
+}
+@media (max-width:860px){
+  .wrap{grid-template-columns:1fr}
+}
+
+/* ============ Sidebar ============ */
+aside.nav{
+  position:fixed; top:var(--topbar-h); bottom:0; left:0;
+  width:var(--sidebar-w);
+  background:var(--surface);
+  border-right:1px solid var(--border);
+  overflow-y:auto; padding:20px 10px 48px;
+  z-index:40;
+  transition:transform var(--duration);
+}
+aside.nav::-webkit-scrollbar{width:5px}
+aside.nav::-webkit-scrollbar-thumb{background:var(--subtle); border-radius:3px}
+
+.search-box{position:relative; margin:2px 8px 18px}
+.search-box input{
+  width:100%; padding:9px 12px 9px 34px;
+  font:14px var(--font); color:var(--ink);
+  background:var(--bg);
+  border:1px solid var(--border); border-radius:6px;
+  outline:none; transition:border-color var(--duration);
+}
+.search-box input:focus{background:#fff; border-color:var(--accent)}
+.search-box svg{
+  position:absolute; left:11px; top:50%; transform:translateY(-50%);
+  width:15px; height:15px; color:var(--subtle); pointer-events:none;
+}
+
+.nav-group{margin-bottom:2px}
+.nav-section{
+  width:100%; display:flex; align-items:center; justify-content:space-between;
+  padding:10px 12px; background:transparent; border:none; cursor:pointer;
+  font:600 14px var(--font); color:var(--ink); text-align:left;
+  border-radius:5px; transition:background var(--duration);
+}
+.nav-section:hover{background:var(--border-soft)}
+.nav-section .lbl{display:flex; align-items:center; gap:10px}
+.nav-section .idx{
+  font:600 10.5px var(--mono); color:var(--subtle);
+  background:var(--border-soft); padding:2px 6px; border-radius:3px;
+}
+.nav-section .chev{width:13px; height:13px; color:var(--subtle); transition:transform var(--duration)}
+.nav-group.open .chev{transform:rotate(90deg)}
+
+.nav-children{display:none; padding:4px 0 10px 30px; border-left:1px solid var(--border-soft); margin-left:20px}
+.nav-group.open .nav-children{display:block}
+.nav-children a{
+  display:block; padding:6px 12px;
+  font-size:13.5px; color:var(--ink-2); text-decoration:none;
+  border-radius:4px; transition:background var(--duration),color var(--duration);
+}
+.nav-children a:hover{background:var(--border-soft); color:var(--ink)}
+.nav-children a.current{background:var(--accent-bg); color:var(--accent); font-weight:500}
+
+/* ============ Main ============ */
+main{
+  grid-column:2; grid-row:1;
+  padding:calc(var(--topbar-h) + 48px) 48px 96px;
+  max-width:calc(var(--content-w) + 96px);
+  margin-left:0;
+}
+@media (max-width:860px){
+  main{padding:calc(var(--topbar-h) + 32px) 20px 64px}
+  aside.nav{transform:translateX(-100%)}
+  aside.nav.open{transform:translateX(0); box-shadow:0 4px 20px rgba(0,0,0,.12)}
+}
+
+.page{display:none}
+.page.active{display:block; animation:fadeIn var(--duration) ease}
+@keyframes fadeIn{from{opacity:0; transform:translateY(3px)} to{opacity:1; transform:none}}
+
+/* ============ Typography ============ */
+.eyebrow{
+  display:inline-block; font:600 11px var(--font);
+  letter-spacing:.1em; text-transform:uppercase;
+  color:var(--accent); margin-bottom:10px;
+}
+h1.page-title{
+  margin:0 0 10px; font-size:30px; line-height:1.3; font-weight:700;
+  letter-spacing:-.015em;
+}
+.lede{
+  margin:0 0 32px; font-size:17px; line-height:1.8;
+  color:var(--muted); max-width:100%;
+}
+h2{
+  margin:48px 0 16px; font-size:21px; font-weight:600;
+  letter-spacing:-.01em; scroll-margin-top:80px;
+  padding-top:8px;
+}
+h3{
+  margin:32px 0 12px; font-size:17px; font-weight:600;
+  scroll-margin-top:80px;
+}
+p{margin:14px 0}
+a{color:var(--accent); text-decoration:none}
+a:hover{text-decoration:underline}
+strong{font-weight:600; color:var(--ink)}
+code.inline{
+  background:var(--border-soft); border:1px solid var(--border);
+  padding:2px 7px; border-radius:3px;
+  font:500 13.5px var(--mono); color:var(--ink-2);
+}
+
+/* ============ Callout (single style) ============ */
+.note{
+  border-left:3px solid var(--accent);
+  background:var(--accent-bg);
+  padding:14px 18px; margin:20px 0;
+  border-radius:0 6px 6px 0;
+  font-size:15px; line-height:1.75;
+}
+.note strong{color:var(--accent)}
+
+/* ============ Tables (flat, clean) ============ */
+table.data{
+  width:100%; border-collapse:collapse; margin:20px 0;
+  font-size:14.5px;
+}
+table.data th{
+  text-align:left; padding:12px 14px 10px;
+  font:600 12px var(--font); color:var(--muted);
+  text-transform:uppercase; letter-spacing:.05em;
+  border-bottom:2px solid var(--ink);
+}
+table.data td{
+  padding:14px 14px; vertical-align:top;
+  border-bottom:1px solid var(--border-soft);
+  line-height:1.7;
+}
+table.data tr:last-child td{border-bottom:none}
+table.data tbody tr:nth-child(even) td{background:var(--border-soft)}
+table.data tbody tr:hover td{background:#EFF6FF}
+table.data td ul{margin:4px 0; padding-left:18px}
+table.data td li{margin:2px 0; line-height:1.6}
+
+/* ============ Step list ============ */
+.steps{
+  margin:20px 0; padding:0; list-style:none;
+  counter-reset:st;
+}
+.steps li{
+  counter-increment:st;
+  padding:14px 0 14px 52px; position:relative;
+  border-bottom:1px solid var(--border-soft);
+  font-size:15.5px; line-height:1.75;
+}
+.steps li:last-child{border-bottom:none}
+.steps li::before{
+  content:counter(st);
+  position:absolute; left:0; top:14px;
+  width:28px; height:28px; border-radius:50%;
+  background:var(--ink); color:#fff;
+  font:600 12.5px var(--mono);
+  display:grid; place-items:center;
+}
+
+/* ============ Checklist ============ */
+.todo{
+  margin:16px 0; padding:8px 20px;
+  background:var(--surface); border:1px solid var(--border);
+  border-radius:6px;
+}
+.todo label{
+  display:flex; gap:10px; align-items:flex-start;
+  padding:10px 0; cursor:pointer;
+  border-bottom:1px solid var(--border-soft);
+  font-size:15px; line-height:1.7;
+}
+.todo label:last-child{border-bottom:none}
+.todo input[type="checkbox"]{
+  margin-top:6px; width:16px; height:16px; accent-color:var(--accent);
+  flex-shrink:0; cursor:pointer;
+}
+.todo input[type="checkbox"]:checked + span{color:var(--subtle); text-decoration:line-through}
+
+/* ============ FAQ ============ */
+details.faq{
+  border-bottom:1px solid var(--border-soft);
+  padding:4px 0;
+}
+details.faq summary{
+  cursor:pointer; list-style:none;
+  font:500 16px var(--font); color:var(--ink);
+  padding:18px 28px 18px 0; position:relative;
+  line-height:1.6;
+}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{
+  content:"+"; position:absolute; right:4px; top:18px;
+  width:22px; height:22px; border-radius:50%;
+  background:var(--border-soft); color:var(--ink-2);
+  font:500 16px var(--font); line-height:22px; text-align:center;
+  transition:transform var(--duration),background var(--duration);
+}
+details.faq[open] summary::after{content:"−"; background:var(--accent); color:#fff; transform:rotate(180deg)}
+details.faq .ans{
+  padding:0 0 20px; font-size:15px; color:var(--ink-2); line-height:1.8;
+}
+details.faq .ans p{margin:6px 0}
+details.faq .ans ul{margin:8px 0; padding-left:22px}
+details.faq .ans li{margin:4px 0}
+
+/* ============ Mermaid ============ */
+.mermaid{
+  background:var(--surface); border:1px solid var(--border);
+  border-radius:6px; padding:22px;
+  margin:24px 0; text-align:center; overflow-x:auto;
+}
+
+/* ============ Pager ============ */
+.pager{
+  display:grid; grid-template-columns:1fr 1fr; gap:14px;
+  margin:72px 0 0; padding-top:32px;
+  border-top:1px solid var(--border);
+}
+.pager a{
+  display:block; padding:16px 20px;
+  background:var(--surface); border:1px solid var(--border);
+  border-radius:6px; text-decoration:none;
+  transition:border-color var(--duration);
+}
+.pager a:hover{border-color:var(--accent); text-decoration:none}
+.pager .d{font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.08em}
+.pager .t{margin-top:6px; font-size:15px; font-weight:600; color:var(--ink)}
+.pager .next{text-align:right}
+
+/* ============ Source toggle (hidden by default) ============ */
+.src{
+  display:inline-block; font:500 10.5px var(--mono);
+  color:var(--muted); background:var(--border-soft);
+  padding:1px 6px; border-radius:3px; margin-left:5px;
+  white-space:nowrap;
+}
+body:not(.show-src) .src{display:none}
+
+/* ============ ASIN tool ============ */
+.tool-box{
+  background:var(--surface); border:1px solid var(--border);
+  border-radius:8px; padding:24px 26px; margin:20px 0 28px;
+}
+.form-g{display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:14px; margin:18px 0}
+.form-g label{
+  display:flex; flex-direction:column; gap:6px;
+  font:500 12px var(--font); color:var(--muted);
+  text-transform:uppercase; letter-spacing:.05em;
+}
+.form-g input, .form-g select{
+  padding:10px 12px; font:15px var(--font);
+  background:var(--surface); border:1px solid var(--border);
+  border-radius:5px; outline:none;
+  transition:border-color var(--duration);
+}
+.form-g input:focus, .form-g select:focus{border-color:var(--accent)}
+.form-g input.err{border-color:var(--warn); background:var(--warn-bg)}
+
+.btn{
+  cursor:pointer; display:inline-flex; align-items:center; gap:6px;
+  padding:10px 18px; border-radius:5px;
+  font:500 14px var(--font);
+  background:var(--ink); color:#fff; border:1px solid var(--ink);
+  transition:opacity var(--duration);
+}
+.btn:hover{opacity:.88}
+.btn.ghost{background:transparent; color:var(--ink-2); border-color:var(--border)}
+.btn.ghost:hover{background:var(--border-soft); opacity:1}
+.btn.sm{padding:5px 12px; font-size:13px}
+
+.res-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:10px; margin:16px 0}
+.res{
+  background:var(--bg); border:1px solid var(--border);
+  border-radius:6px; padding:12px 14px;
+}
+.res.ok{border-left:3px solid #15803D}
+.res.warn{border-left:3px solid var(--warn)}
+.res.err{border-left:3px solid #B91C1C}
+.res .k{font:600 11px var(--font); color:var(--muted); text-transform:uppercase; letter-spacing:.05em}
+.res .v{margin-top:3px; font-size:14.5px; color:var(--ink); font-weight:500}
+.res .h{margin-top:3px; font-size:12.5px; color:var(--muted)}
+
+.mkts{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:8px; margin:12px 0}
+.mkt{
+  background:var(--surface); border:1px solid var(--border);
+  border-radius:5px; padding:10px 12px;
+}
+.mkt .m-lbl{font:600 11px var(--mono); color:var(--muted); letter-spacing:.05em}
+.mkt .m-url{font-size:13.5px; color:var(--accent); margin:2px 0; word-break:break-all}
+.mkt .m-act{display:flex; gap:6px; margin-top:6px}
+.mkt .btn.sm{flex:1; justify-content:center}
+
+.sp-tbl{font-size:14px; width:100%; border-collapse:collapse; margin:12px 0}
+.sp-tbl th, .sp-tbl td{padding:8px 12px; text-align:center; border:1px solid var(--border)}
+.sp-tbl th{background:var(--border-soft); font-weight:600; font-size:12px; color:var(--muted); text-transform:uppercase}
+.sp-tbl td:first-child{text-align:left; font-weight:500}
+
+.toast{
+  position:fixed; bottom:28px; left:50%; transform:translateX(-50%) translateY(18px);
+  background:var(--ink); color:#fff; padding:10px 18px;
+  border-radius:6px; font-size:13.5px;
+  opacity:0; pointer-events:none; z-index:60;
+  transition:opacity var(--duration),transform var(--duration);
+}
+.toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
+
+.ic{width:16px; height:16px; display:inline-block; vertical-align:-3px}
+
+.backdrop{
+  display:none; position:fixed; inset:var(--topbar-h) 0 0 0;
+  background:rgba(15,23,42,.3); z-index:35;
+}
+.backdrop.show{display:block}
+
+footer{
+  text-align:left; padding:32px 20px;
+  color:var(--subtle); font-size:12.5px;
+  border-top:1px solid var(--border); margin-top:48px;
+  background:var(--canvas);
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8v10a2 2 0 0 1-2 2h-3v-7h-8v7H5a2 2 0 0 1-2-2z"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v7c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V5z"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M10.85 12.15 19 4M15 8l4 4"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l14 8-14 8z"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M7 14l4-4 4 4 5-5"/></symbol>
+<symbol id="i-tool" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.7 5.7L3 18l3 3 6-6a4 4 0 0 0 5.7-5.7l-3 3-2-2z"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h9a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-4v14h2a2 2 0 0 1 2 2z"/></symbol>
+</defs></svg>
+
+<header class="topbar">
+  <div style="display:flex; align-items:center; gap:14px">
+    <button class="m-toggle" onclick="toggleSidebar()" aria-label="Menu"><svg width="22" height="22"><use href="#i-menu"/></svg></button>
+    <div class="brand">
+      <div class="logo">SFP</div>
+      <div>
+        <h1>Seller Fulfilled Prime</h1>
+        <div class="sub">EU Seller Guide</div>
+      </div>
+    </div>
+  </div>
+  <div class="top-actions">
+    <label class="sw" title="Show source labels"><input type="checkbox" onchange="toggleSrc(this.checked)"><span class="dot"></span>Show sources</label>
+  </div>
+</header>
+
+<div class="backdrop" id="backdrop" onclick="toggleSidebar(false)"></div>
+
+<div class="wrap">
+
+<aside class="nav" id="sidebar">
+  <div class="search-box">
+    <svg><use href="#i-search"/></svg>
+    <input type="search" id="q" placeholder="Search sections…" oninput="filterNav(this.value)" />
+  </div>
+  <div id="nav"></div>
+</aside>
+
+<main>
+<div id="pages"></div>
+</main>
+
+</div>
+
+<footer>
+  <div style="max-width:720px;margin:0 auto;line-height:1.7">
+    <strong style="color:var(--ink)">Disclaimer</strong><br>
+    This is an independent third-party reference guide compiled from publicly available Seller Central help content. It is <strong>not</strong> an official Amazon publication and is not affiliated with, endorsed by, or sponsored by Amazon. Always verify current policy, metrics, and requirements in your Seller Central account, as rules may change without notice.<br><br>
+    <span style="color:var(--subtle)">Seller Central backend remains the single source of truth · Latest 2026 edition · No warranty expressed or implied</span>
+  </div>
+</footer>
+
+
+<script>
+const NAV = [
+  { id:'s1', icon:'i-home',   title:'1. Basics',    pages:[
+    { id:'what-is-sfp',  title:'What is SFP' },
+    { id:'sfp-vs-fba',   title:'SFP vs FBA' },
+    { id:'eu-stores',    title:'Eligible Stores' },
+  ]},
+  { id:'s2', icon:'i-shield', title:'2. Eligibility & Tiers', pages:[
+    { id:'three-rules',  title:'Three Rules' },
+    { id:'product-tiers',title:'Product Tiers' },
+    { id:'speed',        title:'Speed Thresholds' },
+    { id:'badging',      title:'Badging Thresholds' },
+    { id:'cross-border', title:'Domestic vs Cross-border' },
+  ]},
+  { id:'s3', icon:'i-key', title:'3. Register & Trial', pages:[
+    { id:'register',   title:'Registration Flow' },
+    { id:'trial',      title:'Trial Rules' },
+    { id:'graduation', title:'Graduation' },
+  ]},
+  { id:'s4', icon:'i-play', title:'4. Operations', pages:[
+    { id:'order-process',    title:'Order Processing' },
+    { id:'template',         title:'Prime Shipping Template' },
+    { id:'buy-shipping',     title:'Buy Shipping' },
+    { id:'volume',           title:'Control Order Volume' },
+    { id:'returns',          title:'Returns & Refunds' },
+    { id:'reimbursement',    title:'Reimbursement' },
+    { id:'cs',               title:'Customer Service Split' },
+  ]},
+  { id:'s5', icon:'i-chart', title:'5. Performance', pages:[
+    { id:'metrics',     title:'5 KPIs' },
+    { id:'assessment',  title:'Warnings & Suspension' },
+    { id:'defects',     title:'Defects Report' },
+    { id:'extension',   title:'Promise Extension' },
+    { id:'improve',     title:'Improvement Playbook' },
+    { id:'suspended',   title:'After Suspension' },
+  ]},
+  { id:'s6', icon:'i-tool', title:'6. Toolbox', pages:[
+    { id:'asin',        title:'ASIN Self-Check Tool' },
+    { id:'checklist',   title:'Daily / Weekly / Monthly Checklist' },
+    { id:'roadmap',     title:'30-Day New Seller Roadmap' },
+    { id:'faq',         title:'FAQ Top 6' },
+    { id:'glossary',    title:'Glossary' },
+  ]},
+  { id:'s7', icon:'i-book', title:'7. Appendix', pages:[
+    { id:'sources',  title:'Sources' },
+    { id:'changelog',title:'Changelog' },
+  ]},
+];
+
+const PAGES = {};
+</script>
+
+
+<script>
+PAGES['what-is-sfp'] = {
+  eyebrow:'1.1 Basics',
+  title:'What is SFP',
+  lede:'Seller Fulfilled Prime lets you ship Prime orders from your own warehouse, display the Prime badge, and enjoy the same traffic boost as FBA — while you handle warehousing, shipping, and returns.',
+  body:`
+<h2>One-Line Definition</h2>
+<p>Seller Fulfilled Prime (<strong>SFP</strong>) lets you ship directly from <strong>your own warehouse</strong> to Prime customers, and the product page displays the Prime badge.<span class="src">SC: SFP eligibility requirements</span></p>
+<p>Amazon <strong>charges no additional program fee</strong>, but you absorb shipping costs, return costs, and must maintain the speed and service level Prime customers expect.</p>
+
+<div class="note"><strong>Core promise:</strong> Deliver a <strong>fast, free-shipping, tracked, free-return</strong> fulfillment experience to Prime customers.</div>
+
+<h2>SFP Lifecycle</h2>
+<div class="mermaid">
+flowchart LR
+A[Register] --> B[Trial 4–12 weeks]
+B -->|Pass| C[Graduation]
+B -->|Fail| A
+C --> D[Prime badge live]
+D --> E[Weekly performance review]
+E -->|OK| D
+E -->|Fail| W[Warning → Suspension]
+W -->|Re-trial| A
+</div>
+
+<h2>Cost Structure</h2>
+<table class="data">
+<thead><tr><th>Item</th><th>Who Pays</th><th>Details</th></tr></thead>
+<tbody>
+<tr><td>SFP program fee</td><td>Amazon does not charge</td><td>€0</td></tr>
+<tr><td>Outbound shipping</td><td>Seller</td><td>Use Buy Shipping or your own carrier</td></tr>
+<tr><td>Return shipping</td><td>Seller</td><td>Absorbed per free-return rules</td></tr>
+<tr><td>Post-order customer service</td><td>Amazon</td><td>Handled by Amazon CS with final decision authority</td></tr>
+<tr><td>Refund liability</td><td>Seller (primarily)</td><td>File for Reimbursement when not at fault</td></tr>
+</tbody>
+</table>
+
+<h2>Best-Fit Products for SFP</h2>
+<ul>
+<li><strong>Heavy / bulky items</strong>: furniture, appliances, sports equipment</li>
+<li><strong>High-value items</strong>: jewelry, luxury goods, premium electronics</li>
+<li><strong>Fragile or customized</strong>: glass, ceramics, engraving</li>
+<li><strong>Seasonal / slow-moving</strong>: avoid FBA long-term storage fees</li>
+</ul>
+
+<div class="note"><strong>Practical note:</strong> Shipping directly from outside the EU to European customers is nearly impossible to meet SFP speed thresholds. In practice, you need a <strong>European warehouse or 3PL</strong>.</div>
+`
+};
+</script>
+
+
+<script>
+PAGES['sfp-vs-fba'] = {
+  eyebrow:'1.2 Basics',
+  title:'SFP vs FBA',
+  lede:'Both programs can run simultaneously, but each ASIN should be assigned to only one to avoid inventory and shipping logic conflicts.',
+  body:`
+<h2>Comparison</h2>
+<table class="data">
+<thead><tr><th>Aspect</th><th>FBA</th><th>SFP</th></tr></thead>
+<tbody>
+<tr><td>Fulfillment</td><td>Amazon warehouse + shipping</td><td>Seller's own warehouse</td></tr>
+<tr><td>Prime badge</td><td>Automatic</td><td>Only after passing trial</td></tr>
+<tr><td>Storage fees</td><td>Yes (incl. long-term storage)</td><td>Self-managed</td></tr>
+<tr><td>CS / Refunds</td><td>Amazon handles everything</td><td>Seller-led; Amazon has final say</td></tr>
+<tr><td>Weekend operations</td><td>Not required</td><td>Strongly recommended</td></tr>
+<tr><td>Performance pressure</td><td>Low</td><td>High (weekly review, three-strike suspension)</td></tr>
+<tr><td>Best for</td><td>Small, fast-moving, multi-marketplace</td><td>Heavy, high-value, fragile, custom, seasonal</td></tr>
+</tbody>
+</table>
+
+<h2>How to Choose?</h2>
+<div class="note"><strong>Choose SFP:</strong> You already have a European warehouse or 3PL; products are heavy / high-value / custom; you want to avoid FBA long-term storage fees; SKUs are restricted by FBA inbound limits.</div>
+<div class="note"><strong>Choose FBA:</strong> You want to ship small fast-moving items to Europe; prefer Amazon to handle all CS and returns; sell across multiple marketplaces with minimal effort; don't want to manage weekend operations.</div>
+`
+};
+
+PAGES['eu-stores'] = {
+  eyebrow:'1.3 Basics',
+  title:'Eligible Stores',
+  lede:'The new SFP program covers 8 European marketplaces. Each requires independent registration and trial completion. IT and UK are not included.',
+  body:`
+<h2>8 Marketplaces in the New SFP Program</h2>
+<table class="data">
+<thead><tr><th>Marketplace</th><th>Domain</th><th>Country</th></tr></thead>
+<tbody>
+<tr><td>DE</td><td>amazon.de</td><td>Germany</td></tr>
+<tr><td>FR</td><td>amazon.fr</td><td>France</td></tr>
+<tr><td>ES</td><td>amazon.es</td><td>Spain</td></tr>
+<tr><td>NL</td><td>amazon.nl</td><td>Netherlands</td></tr>
+<tr><td>BE</td><td>amazon.com.be</td><td>Belgium</td></tr>
+<tr><td>PL</td><td>amazon.pl</td><td>Poland</td></tr>
+<tr><td>SE</td><td>amazon.se</td><td>Sweden</td></tr>
+<tr><td>IE</td><td>amazon.ie</td><td>Ireland</td></tr>
+</tbody>
+</table>
+
+<div class="note"><strong>IT is NOT in the new SFP:</strong> Shipping from an Italian warehouse to German Prime customers <strong>cannot use SFP</strong>. Amazon has confirmed this multiple times on the official forum. Sellers who were on SFP under the old rules in IT should contact Seller Support to confirm their status.<span class="src">SC Forum</span></div>
+
+<h2>Prime Exports (Cross-border Prime Delivery)</h2>
+<p>The following marketplaces can serve neighboring Prime customers directly without additional registration:</p>
+<table class="data">
+<thead><tr><th>Registered Marketplace</th><th>Eligible Prime Customers</th></tr></thead>
+<tbody>
+<tr><td>amazon.de</td><td>Austria (AT), Luxembourg (LU)</td></tr>
+<tr><td>amazon.es</td><td>Portugal (PT)</td></tr>
+<tr><td>amazon.fr</td><td>Belgium (BE)</td></tr>
+</tbody>
+</table>
+
+<h2>Key Principles</h2>
+<ol class="steps">
+<li>To display the Prime badge on a marketplace, you must register for SFP and pass the trial on that specific marketplace.</li>
+<li>Graduation on DE <strong>does not automatically</strong> carry over to FR or ES. To run SFP on FR, you must register independently on FR.</li>
+<li>Ship-from warehouses can be shared across marketplaces. A German warehouse can serve both Amazon.de and Amazon.fr (provided you pass the trial on each).</li>
+</ol>
+
+<div class="note"><strong>Strategy tip:</strong> New sellers should start with <strong>one primary marketplace</strong>. DE has the highest volume but the strictest thresholds; FR/ES are relatively more lenient.</div>
+`
+};
+</script>
+
+
+<script>
+PAGES['three-rules'] = {
+  eyebrow:'2.1 Eligibility & Tiers',
+  title:'Three Rules for Prime Eligibility',
+  lede:'For any offer to qualify for Prime — whether FBA or SFP — all three rules must be met simultaneously.',
+  body:`
+<h2>The Three Rules</h2>
+<ol class="steps">
+<li><strong>Nationwide delivery.</strong> No regional coverage gaps allowed.</li>
+<li><strong>Free shipping.</strong> Exception: same-day and rush delivery may charge up to €4.99.</li>
+<li><strong>Free returns.</strong> Rules vary by marketplace and product category — see "Returns & Refunds" for details.</li>
+</ol>
+
+<div class="note"><strong>Volume requirement:</strong> During the trial, at least 25 packages per tier; since 2024, forum announcements indicate roughly 100 Prime packages per month as the practical standard. Meeting both thresholds is safest.<span class="src">SC Forum 2024</span></div>
+`
+};
+
+PAGES['product-tiers'] = {
+  eyebrow:'2.2 Eligibility & Tiers',
+  title:'Product Tiers',
+  lede:'Amazon classifies products into four tiers based on package dimensions, weight, and price. Each tier has different speed thresholds and is assessed and suspended independently.',
+  body:`
+<h2>Tier Definitions</h2>
+<table class="data">
+<thead><tr><th>Tier</th><th>Weight & Dimensions</th><th>Price (30-day avg. incl. VAT)</th></tr></thead>
+<tbody>
+<tr><td><strong>Extra-Large</strong></td><td>Weight ≥ 23 kg or longest side ≥ 175 cm or girth &gt; 360 cm</td><td>N/A</td></tr>
+<tr><td><strong>Oversize</strong></td><td>11.9 kg &lt; weight &lt; 23 kg or any dimension exceeds 45.5 / 34 / 26.4 cm</td><td>N/A</td></tr>
+<tr><td><strong>Standard</strong></td><td>Weight ≤ 11.9 kg and L/W/H ≤ 45.5 / 34 / 26.4 cm</td><td>&gt; €11 (DE) / &gt; €12 (FR IT ES BE NL IE) / &gt; 140 SEK / &gt; 55 PLN</td></tr>
+<tr><td><strong>Low-Price</strong></td><td>Same dimension rules as Standard</td><td>≤ €11 (DE) / ≤ €12 (FR IT ES BE NL IE) / ≤ 140 SEK / ≤ 55 PLN</td></tr>
+</tbody>
+</table>
+<p style="font-size:13.5px; color:var(--muted)">* girth = length + 2 × (width + height)</p>
+
+<div class="note"><strong>Misclassification is penalized:</strong> Repeatedly entering oversized items as standard to get lenient thresholds can result in blocked orders, Prime suspension, or SFP revocation. After updating dimensions, the system takes up to 48 hours to reclassify.</div>
+
+<h2>How to Update Package Dimensions</h2>
+<ol class="steps">
+<li>Go to <code class="inline">Inventory → Manage Seller Fulfilled Product → Product List</code>.</li>
+<li>Click <em>Update</em> in the <em>Item Package Dimensions</em> field.</li>
+<li>Switch to the <em>Shipping</em> tab (if not visible, search under More Details).</li>
+<li>Enter actual L/W/H + weight → <em>Save and Finish</em>.</li>
+</ol>
+
+<div class="note"><strong>Want to know your SKU's tier?</strong> Go to the "<a href="#asin" onclick="openPage('asin','s6');return false;">ASIN Self-Check Tool</a>" and check instantly.</div>
+`
+};
+
+PAGES['speed'] = {
+  eyebrow:'2.3 Eligibility & Tiers',
+  title:'Speed Thresholds',
+  lede:'"At least this percentage" of page views must promise delivery within N days. DE Standard thresholds are stricter than other marketplaces.',
+  body:`
+<h2>Standard / Low-Price · Domestic</h2>
+<p>Applies when ship-from and ship-to are in the same country. <strong>Germany has the strictest thresholds</strong>.</p>
+<table class="sp-tbl">
+<thead><tr><th>Marketplace</th><th>≤ 1 day</th><th>≤ 2 days</th><th>≤ 4 days</th></tr></thead>
+<tbody>
+<tr><td><strong>Germany</strong></td><td>10 %</td><td>45 %</td><td>80 %</td></tr>
+<tr><td>France, Spain</td><td>5 %</td><td>35 %</td><td>70 %</td></tr>
+<tr><td>NL, PL, BE, SE, IE</td><td>5 %</td><td>35 %</td><td>70 %</td></tr>
+</tbody>
+</table>
+
+<h2>Standard / Low-Price · Cross-border</h2>
+<p>Applies when ship-from and ship-to are in different countries. NL/PL/BE/SE/IE cross-border thresholds are more lenient than DE/FR/ES.</p>
+<table class="sp-tbl">
+<thead><tr><th>Marketplace</th><th>≤ 3 days</th><th>≤ 4 days</th><th>≤ 6 days</th></tr></thead>
+<tbody>
+<tr><td>DE, FR, ES</td><td>10 %</td><td>20 %</td><td>50 %</td></tr>
+<tr><td>NL, PL, BE, SE, IE</td><td>5 %</td><td>15 %</td><td>45 %</td></tr>
+</tbody>
+</table>
+
+<h2>Oversize · Domestic</h2>
+<p>Oversize items (11.9–23 kg or exceeding dimension limits). Same thresholds across all marketplaces.</p>
+<table class="sp-tbl">
+<thead><tr><th>Marketplace</th><th>≤ 3 days</th><th>≤ 4 days</th><th>≤ 6 days</th></tr></thead>
+<tbody><tr><td>All marketplaces</td><td>20 %</td><td>40 %</td><td>60 %</td></tr></tbody>
+</table>
+
+<h2>Oversize · Cross-border</h2>
+<p>Oversize cross-border delivery. NL/PL/BE/SE/IE ≤6-day threshold is slightly more lenient than DE/FR/ES (15% vs 20%).</p>
+<table class="sp-tbl">
+<thead><tr><th>Marketplace</th><th>≤ 4 days</th><th>≤ 5 days</th><th>≤ 6 days</th></tr></thead>
+<tbody>
+<tr><td>DE, FR, ES</td><td>5 %</td><td>10 %</td><td>20 %</td></tr>
+<tr><td>NL, PL, BE, SE, IE</td><td>5 %</td><td>10 %</td><td>15 %</td></tr>
+</tbody>
+</table>
+
+<h2>Extra-Large (Domestic & Cross-border Identical)</h2>
+<p>Extra-large items (≥ 23 kg or girth &gt; 360 cm) have the most lenient thresholds, identical across all marketplaces and for both domestic and cross-border.</p>
+<table class="sp-tbl">
+<thead><tr><th>Marketplace</th><th>≤ 4 days</th><th>≤ 5 days</th><th>≤ 6 days</th></tr></thead>
+<tbody><tr><td>All marketplaces</td><td>10 %</td><td>30 %</td><td>50 %</td></tr></tbody>
+</table>
+
+<div class="note">To automatically check which tier your ASIN falls into and the required percentages, go to the "<a href="#asin" onclick="openPage('asin','s6');return false;">ASIN Self-Check Tool</a>".</div>
+`
+};
+
+PAGES['badging'] = {
+  eyebrow:'2.4 Eligibility & Tiers',
+  title:'Badging Thresholds',
+  lede:'Being Prime-eligible does not guarantee the badge. Amazon has speed guardrails — below the lower limit the badge is guaranteed; above the upper limit it is not shown.',
+  body:`
+<h2>Prime Badge Speed Guardrails (All Marketplaces)</h2>
+<p>Prime-eligible offers only display the Prime badge when delivery speed is fast enough. Offers slower than the upper limit show "FREE Delivery for Prime members" instead.</p>
+<table class="data">
+<thead><tr><th>Marketplace</th><th>Lower (badge guaranteed)</th><th>Upper (no badge above)</th></tr></thead>
+<tbody>
+<tr><td>France</td><td>3 days</td><td>4 days</td></tr>
+<tr><td>Germany</td><td>3 days</td><td>4 days</td></tr>
+<tr><td>Spain</td><td>3 days</td><td>5 days</td></tr>
+<tr><td>Poland</td><td>3 days</td><td>9 days</td></tr>
+<tr><td>Netherlands</td><td>3 days</td><td>7 days</td></tr>
+<tr><td>Sweden</td><td>3 days</td><td>9 days</td></tr>
+<tr><td>Belgium</td><td>3 days</td><td>7 days</td></tr>
+<tr><td>Ireland</td><td>3 days</td><td>7 days</td></tr>
+</tbody>
+</table>
+
+<h2>Cross-border into EU Special Thresholds</h2>
+<p>For cross-border shipments entering the EU from outside (e.g., UK), the following thresholds apply since 2024/8/23:</p>
+<table class="data">
+<thead><tr><th>Scenario</th><th>DE / FR</th><th>ES</th></tr></thead>
+<tbody>
+<tr><td>Cross-border into EU</td><td>≤ 7 days</td><td>≤ 8 days</td></tr>
+</tbody>
+</table>
+
+<div class="note"><strong>Peak relaxation:</strong> During Black Friday, Prime Day, and other peak periods, Amazon may temporarily raise the upper limit to badge more products (e.g., 2024/11–2025/1 the limit was temporarily relaxed to 6 days).</div>
+`
+};
+
+PAGES['cross-border'] = {
+  eyebrow:'2.5 Eligibility & Tiers',
+  title:'Domestic vs Cross-border',
+  lede:'Determined by ship-from country vs. ship-to country. If different, it is cross-border.',
+  body:`
+<h2>Decision Logic</h2>
+<div class="mermaid">
+flowchart TD
+A{Ship-from = Ship-to?}
+A -->|Same| D[Domestic delivery]
+A -->|Different| C[Cross-border delivery]
+C --> E{Shipping from outside EU into EU?}
+E -->|Yes| E1[Cross-border into EU thresholds<br/>7-10 days]
+E -->|No| E2[Standard cross-border<br/>per tier thresholds]
+</div>
+
+<h2>Common Scenarios</h2>
+<table class="data">
+<thead><tr><th>Ship-from</th><th>Marketplace</th><th>Ship-to</th><th>Classification</th></tr></thead>
+<tbody>
+<tr><td>Germany</td><td>amazon.de</td><td>Germany</td><td>Domestic</td></tr>
+<tr><td>Germany</td><td>amazon.de</td><td>Austria / Luxembourg</td><td>Prime Exports</td></tr>
+<tr><td>France</td><td>amazon.de</td><td>Germany</td><td>Cross-border</td></tr>
+<tr><td>Spain</td><td>amazon.es</td><td>Portugal</td><td>Prime Exports</td></tr>
+<tr><td>China / Taiwan</td><td>amazon.nl</td><td>Netherlands</td><td>Cross-border into EU</td></tr>
+</tbody>
+</table>
+`
+};
+</script>
+
+
+<script>
+PAGES['register'] = {
+  eyebrow:'3.1 Register & Trial',
+  title:'Registration in 5 Steps',
+  lede:'From pre-checks to carrier alignment — five steps to complete registration.',
+  body:`
+<ol class="steps">
+<li><strong>Pre-check.</strong> Professional seller account, European local warehouse (or 3PL), carrier contract.</li>
+<li><strong>Self-register.</strong> Seller Central → Seller Fulfilled Prime page → click <em>Register</em>.</li>
+<li><strong>Create a Prime Shipping Template.</strong> Set transit time (by region), order cut-off time, and weekend settings.</li>
+<li><strong>Assign ASINs.</strong> In Manage Inventory, assign SKUs to the Prime template. Three methods: Amazon Selling Coach, one-by-one assignment, or bulk file upload.</li>
+<li><strong>Align with carrier.</strong> Confirm daily pickup time aligns with your order cut-off time.</li>
+</ol>
+
+<div class="note">Once complete, you enter the <strong>trial period</strong>. The Prime badge is not displayed during the trial, but delivery promise tracking has already begun.</div>
+`
+};
+
+PAGES['trial'] = {
+  eyebrow:'3.2 Register & Trial',
+  title:'Trial Rules',
+  lede:'Minimum 4 weeks, maximum 12 weeks. At least 25 packages per tier. All five KPIs must be met to graduate.',
+  body:`
+<h2>Threshold Overview</h2>
+<table class="data">
+<thead><tr><th>Item</th><th>Threshold</th></tr></thead>
+<tbody>
+<tr><td>Min / Max duration</td><td>4 weeks / 12 weeks</td></tr>
+<tr><td>Min packages per tier</td><td>≥ 25 packages</td></tr>
+<tr><td>On-Time Delivery Rate (OTDR)</td><td>≥ 92 %</td></tr>
+<tr><td>Valid Tracking Rate (VTR)</td><td>≥ 99 %</td></tr>
+<tr><td>Cancellation Rate</td><td>≤ 0.5 %</td></tr>
+<tr><td>Prime badge</td><td>Not displayed during trial</td></tr>
+<tr><td>Re-activation</td><td>After failure, can retry as early as the following week</td></tr>
+</tbody>
+</table>
+
+<div class="note"><strong>2024 update:</strong> Amazon forum announcements indicate the trial is now assessed at the account level. Once passed, all tiers are automatically activated; roughly 100 Prime packages per month is the practical threshold.</div>
+
+<h2>Weekly Assessment Logic</h2>
+<p>The assessment period runs Sunday to Saturday. If a given week has insufficient packages or KPIs are not met, the trial automatically extends by one week, up to a maximum of 12 weeks.</p>
+`
+};
+
+PAGES['graduation'] = {
+  eyebrow:'3.3 Register & Trial',
+  title:'Graduation',
+  lede:'Once all thresholds are met, graduation is automatic. The badge goes live within 24–48 hours.',
+  body:`
+<div class="mermaid">
+flowchart LR
+T[Trial period] -->|All KPIs met| G[Graduation]
+G --> B[Prime badge displayed]
+B --> W[Weekly performance review]
+</div>
+
+<h2>Passed but Badge Not Showing?</h2>
+<ol class="steps">
+<li>Confirm <em>Shipping Settings → Control Prime order volume</em> has not been manually disabled.</li>
+<li>Check the product page in incognito mode using a Prime customer account.</li>
+<li>Confirm the ASIN is the featured offer and is assigned to the Prime template.</li>
+<li>Confirm the product page's target region is within the Prime template's coverage area.</li>
+<li>If all of the above are correct and the badge still doesn't appear → open a Seller Support case.</li>
+</ol>
+`
+};
+</script>
+
+
+<script>
+PAGES['order-process'] = {
+  eyebrow:'4.1 Operations',
+  title:'Processing Prime Orders',
+  lede:'Four ways to identify Prime orders and four actionable operations.',
+  body:`
+<h2>4 Identification Methods</h2>
+<table class="data">
+<thead><tr><th>Method</th><th>Path</th></tr></thead>
+<tbody>
+<tr><td>Manage Orders</td><td>Orders → Manage Orders → Shipping service filter: <em>Prime</em></td></tr>
+<tr><td>Order Report</td><td>Reports → Fulfillment → field <em>isPrime = TRUE</em></td></tr>
+<tr><td>SP-API</td><td><code class="inline">ListOrders</code> → <code class="inline">IsPrime</code> flag</td></tr>
+<tr><td>Integration systems</td><td>Linnworks / ChannelAdvisor / ShipStation, etc.</td></tr>
+</tbody>
+</table>
+
+<h2>4 Order Actions</h2>
+<ol class="steps">
+<li><strong>Print packing slip.</strong> Include in the package.</li>
+<li><strong>Buy Shipping.</strong> Automatically confirms shipment + uploads tracking — recommended.</li>
+<li><strong>Confirm shipment.</strong> When using an external carrier, manually enter Carrier and Tracking ID.</li>
+<li><strong>Cancel order.</strong> Counts toward Cancellation Rate; exceeding 0.5% triggers a warning.</li>
+</ol>
+`
+};
+
+PAGES['template'] = {
+  eyebrow:'4.2 Operations',
+  title:'Prime Shipping Template',
+  lede:'The Prime template supports transit times of up to 6+ days and can be configured by region.',
+  body:`
+<h2>Required Fields</h2>
+<table class="data">
+<thead><tr><th>Field</th><th>Recommended Value</th></tr></thead>
+<tbody>
+<tr><td>Handling Time</td><td><strong>0 days</strong> (same-day shipping)</td></tr>
+<tr><td>Order Cut-off Time</td><td>Align with carrier daily pickup</td></tr>
+<tr><td>Weekend Operations</td><td>Check both Saturday and Sunday</td></tr>
+<tr><td>Transit Time</td><td>By region; DE domestic 1-2 days, cross-border 3-5 days</td></tr>
+</tbody>
+</table>
+
+<h2>Shipping Settings Automation (SSA)</h2>
+<p>With SSA enabled, customers see an <strong>exact delivery date</strong> instead of a date range. Combined with the OTDR Protected label, <strong>late deliveries are not counted against your OTDR</strong>.</p>
+
+<div class="note"><strong>Three conditions for OTDR Protected:</strong> ① SSA enabled, ② label purchased via Amazon Buy Shipping or Veeqo, ③ you ship on time. All three must be met for protection to apply.</div>
+`
+};
+
+PAGES['buy-shipping'] = {
+  eyebrow:'4.3 Operations',
+  title:'Buy Shipping',
+  lede:'No longer mandatory (optional since June 2023), but strongly recommended — automatic tracking upload, OTDR protection, and carrier volume discounts are all here.',
+  body:`
+<h2>European Integrated Carriers</h2>
+<table class="data">
+<thead><tr><th>Carrier</th><th>Primary Service</th><th>Pricing Unit</th></tr></thead>
+<tbody>
+<tr><td>DHL</td><td>DE domestic + cross-border</td><td>Size tiers negotiated with DHL</td></tr>
+<tr><td>DPD-DE</td><td>Next-day DE, cross-border EU</td><td>XS–XL (shortest + longest side cm)</td></tr>
+<tr><td>Hermes</td><td>DE domestic</td><td>Liters: L × W × H / 1000</td></tr>
+<tr><td>UPS</td><td>DE domestic + cross-border</td><td>Weight tiers (0.5 kg – 30 kg+)</td></tr>
+</tbody>
+</table>
+
+<h2>DPD Monthly Volume Discounts (Example)</h2>
+<table class="data">
+<thead><tr><th>Monthly Volume</th><th>Discount</th></tr></thead>
+<tbody>
+<tr><td>100 packages</td><td>2.5 %</td></tr>
+<tr><td>250 packages</td><td>5.0 %</td></tr>
+<tr><td>500 packages</td><td>7.5 %</td></tr>
+<tr><td>1,000 packages</td><td>10.0 %</td></tr>
+<tr><td>2,500 packages</td><td>12.5 %</td></tr>
+</tbody>
+</table>
+`
+};
+
+PAGES['volume'] = {
+  eyebrow:'4.4 Operations',
+  title:'Control Order Volume',
+  lede:'Only applies to offers with Handling Time = 0. Two tools to manage Prime order flow: Daily Order Limit and Enable/Disable Prime.',
+  body:`
+<h2>Two Tools</h2>
+<table class="data">
+<thead><tr><th>Tool</th><th>Purpose</th></tr></thead>
+<tbody>
+<tr><td>Daily Order Limit</td><td>Once the limit is reached, the Prime badge goes offline for the day and resumes after cut-off</td></tr>
+<tr><td>Enable / Disable Prime</td><td>Account-wide toggle; not available during trial</td></tr>
+</tbody>
+</table>
+
+<div class="note"><strong>Weekend orders count toward Monday:</strong> Saturday and Sunday orders accumulate toward Monday's Daily Limit, so leave buffer room when setting the cap.</div>
+`
+};
+
+PAGES['returns'] = {
+  eyebrow:'4.5 Operations',
+  title:'Returns & Refunds',
+  lede:'SFP returns are auto-approved — no manual review needed. Complete the refund within 2 business days of receiving the return.',
+  body:`
+<h2>Free Return Rules (by Marketplace)</h2>
+<table class="data">
+<thead><tr><th>Marketplace</th><th>Mandatory Free Return Conditions</th></tr></thead>
+<tbody>
+<tr><td><strong>DE / FR / ES</strong></td><td>Items &lt; 22.6 kg require free returns; ≥ 22.6 kg may be exempt</td></tr>
+<tr><td>NL / PL / SE / BE</td><td>Only Apparel, Shoes, Jewelry, and Watches are mandatory; other categories depend on return reason</td></tr>
+<tr><td>IE</td><td>All SFP items require free returns</td></tr>
+<tr><td>Return address outside the country</td><td>Seller bears full cost</td></tr>
+</tbody>
+</table>
+
+<h2>Amazon CS Forced Refunds</h2>
+<p>Amazon customer service has the authority to bypass you and issue a refund directly to the customer — <strong>this cannot be disputed</strong>. If you are not at fault, see the <a href="#reimbursement" onclick="openPage('reimbursement','s4');return false;">Reimbursement</a> section to file a claim.</p>
+
+<div class="note"><strong>Hazmat exception:</strong> Hazmat items do not receive prepaid return labels. You must provide your own Hazmat-compliant return label.</div>
+`
+};
+
+PAGES['reimbursement'] = {
+  eyebrow:'4.6 Operations',
+  title:'Reimbursement',
+  lede:'When a CS-forced refund is not your fault, file a claim under the SFP Reimbursement Policy via Manage Returns.',
+  body:`
+<h2>Eligible Claim Reasons</h2>
+<table class="data">
+<thead><tr><th>Reason Category</th><th>Typical Scenario</th></tr></thead>
+<tbody>
+<tr><td>Item damaged / used</td><td>Returned item is unsellable</td></tr>
+<tr><td>Wrong item or empty box received</td><td>Customer returned the wrong item or only the packaging</td></tr>
+<tr><td>Customer never returned the item</td><td>Refund issued but item was never shipped back</td></tr>
+<tr><td>Refund outside return window</td><td>CS made an exception for an expired return</td></tr>
+<tr><td>Label fee incorrectly charged</td><td>Return shipping cost was wrongly deducted from you</td></tr>
+</tbody>
+</table>
+
+<h2>How to File</h2>
+<p>Seller Central → <em>Orders → Manage Returns</em> → find the order → <em>Issue Reimbursement</em>.</p>
+`
+};
+
+PAGES['cs'] = {
+  eyebrow:'4.7 Operations',
+  title:'Customer Service Split',
+  lede:'Post-order customer service is handled by Amazon CS. Pre-order product questions are your responsibility. CS decisions cannot be disputed.',
+  body:`
+<h2>Responsibility Overview</h2>
+<table class="data">
+<thead><tr><th>Scenario</th><th>Handled By</th></tr></thead>
+<tbody>
+<tr><td>Pre-order product questions (size, material, compatibility)</td><td>Seller</td></tr>
+<tr><td>Order status, delivery, refunds, returns</td><td>Amazon CS</td></tr>
+<tr><td>Technical product questions CS cannot answer</td><td>CS escalates to seller</td></tr>
+<tr><td>Buyer-Seller Messaging</td><td>Seller</td></tr>
+</tbody>
+</table>
+
+<div class="note"><strong>CS decisions cannot be disputed.</strong> Amazon CS can decide on refunds, accept out-of-window returns, etc. You must accept the decision; if you believe you are not at fault, use the Reimbursement process.</div>
+`
+};
+</script>
+
+
+<script>
+PAGES['metrics'] = {
+  eyebrow:'5.1 Performance',
+  title:'5 KPIs',
+  lede:'Failing any single metric triggers a warning. All are assessed independently per tier.',
+  body:`
+<h2>Metrics Overview</h2>
+<table class="data">
+<thead><tr><th>Metric</th><th>Threshold</th><th>Calculation</th></tr></thead>
+<tbody>
+<tr><td>On-Time Delivery Rate (OTDR)</td><td>≥ 92 %</td><td>On-time deliveries ÷ shipped orders</td></tr>
+<tr><td>Valid Tracking Rate (VTR)</td><td>≥ 99 %</td><td>Valid tracking codes ÷ shipped orders</td></tr>
+<tr><td>Cancellation Rate</td><td>≤ 0.5 %</td><td>Seller cancellations ÷ total orders</td></tr>
+<tr><td>Delivery Speed</td><td>Per tier thresholds</td><td>See "Speed Thresholds" page</td></tr>
+<tr><td>Free Return Compliance</td><td>Compliant</td><td>Whether free returns are provided per rules</td></tr>
+</tbody>
+</table>
+`
+};
+
+PAGES['assessment'] = {
+  eyebrow:'5.2 Performance',
+  title:'Warnings & Suspension',
+  lede:'Assessed weekly. Three failures on the same metric within the same tier in a 28-day window results in suspension for that tier.',
+  body:`
+<div class="mermaid">
+flowchart TD
+W[Weekly performance review] --> M{All KPIs met?}
+M -->|Yes| OK[Continue Prime]
+M -->|No| S1[1st warning]
+S1 -->|Fail again within 28 days| S2[2nd warning]
+S1 -->|Recover| OK
+S2 -->|Fail again within 28 days| X[Tier suspended]
+S2 -->|Recover| OK
+X --> R[Re-register + new trial]
+</div>
+
+<div class="note"><strong>2024 buffer period:</strong> After the 2nd warning, there is an exemption window to fix the root cause. During this period the Prime badge is temporarily removed but failures are not counted.</div>
+`
+};
+
+PAGES['defects'] = {
+  eyebrow:'5.3 Performance',
+  title:'Defects Report',
+  lede:'Download from SFP Dashboard → Fulfillment Metrics → Download Defects Report. Only orders with defects are listed.',
+  body:`
+<h2>Key Fields</h2>
+<table class="data">
+<thead><tr><th>Field</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Promised ship / delivery date</td><td>Promised ship / delivery date</td></tr>
+<tr><td>Actual ship date</td><td>Actual confirmed shipment time</td></tr>
+<tr><td>Delivered after promised date</td><td>X = late delivery</td></tr>
+<tr><td>Shipped late</td><td>X = late shipment (based on carrier's first scan)</td></tr>
+<tr><td>Has Valid Tracking</td><td>X = no valid tracking</td></tr>
+<tr><td>Order canceled by seller</td><td>X = seller canceled</td></tr>
+</tbody>
+</table>
+
+<div class="note"><strong>Two OTDR versions:</strong> The "excluding promise extension" OTDR is the one used for assessment; the "all units" version is for transparency only and not used for evaluation.</div>
+`
+};
+
+PAGES['extension'] = {
+  eyebrow:'5.4 Performance',
+  title:'Promise Extension',
+  lede:'When major events occur, Amazon extends delivery promises. Affected orders are automatically excluded from performance metrics.',
+  body:`
+<h2>Applicable Scenarios</h2>
+<ul>
+<li>Force majeure (extreme weather, floods, earthquakes)</li>
+<li>Carrier strikes (DHL, DPD, etc.)</li>
+<li>National holidays or bank holidays causing delivery backlogs</li>
+<li>Peak seasons: Black Friday, Prime Day, Christmas, New Year, Easter</li>
+</ul>
+
+<div class="note">The "OTDR excluding units that had promise extension" on the SFP Dashboard is your actual assessment score.</div>
+`
+};
+
+PAGES['improve'] = {
+  eyebrow:'5.5 Performance',
+  title:'Improvement Playbook',
+  lede:'When you receive a warning, take targeted action based on the specific metric.',
+  body:`
+<table class="data">
+<thead><tr><th>Metric</th><th>Priority Actions</th></tr></thead>
+<tbody>
+<tr><td>OTDR On-Time Delivery</td><td><ul><li>Set transit time to what you can actually achieve</li><li>Differentiate by region</li><li>Lock daily pickup time with carrier</li><li>Schedule weekend shifts</li><li>Use OTDR Protected labels + SSA</li></ul></td></tr>
+<tr><td>Delivery Promise</td><td><ul><li>Set Handling Time to 0 days</li><li>Push cut-off time later (align with carrier first)</li><li>Ensure weekend operations settings are correct</li><li>Verify ship-from address is accurate</li></ul></td></tr>
+<tr><td>Valid Tracking</td><td><ul><li>Use ShipTrack carrier integration</li><li>Ensure first scan event is recorded</li><li>Enter Tracking ID correctly</li></ul></td></tr>
+<tr><td>Cancellation</td><td><ul><li>Sync inventory in real time</li><li>Watch for pricing errors</li><li>Set Vacation mode during holidays</li><li>Don't self-cancel — use the formal buyer cancellation request</li></ul></td></tr>
+<tr><td>Free Returns</td><td><ul><li>Process refunds via Manage Returns</li><li>Do not deduct prepaid label costs from refunds</li><li>Use Return shipping refund when customer pays return shipping</li></ul></td></tr>
+</tbody>
+</table>
+
+<div class="note"><strong>Emergency brake:</strong> If you've received a 2nd warning and the root cause isn't fixed yet, disable Prime to avoid a 3rd strike. Go to <em>Control Prime order volume</em> to disable, fix the issue, then re-enable.</div>
+`
+};
+
+PAGES['suspended'] = {
+  eyebrow:'5.6 Performance',
+  title:'After Suspension',
+  lede:'All ASINs in the suspended tier automatically fall back to FBM. Other tiers that are not suspended remain unaffected.',
+  body:`
+<h2>Automatic Fallback Logic</h2>
+<div class="mermaid">
+flowchart TD
+S[Tier suspended] --> Q{Eligible for Premium Shipping?}
+Q -->|Yes| P[Premium Shipping<br/>Handling Time = 0]
+Q -->|No| ST[Standard Shipping<br/>Account default Handling Time]
+P --> NB[No Prime badge]
+ST --> NB
+NB --> R[Can re-trial to recover]
+</div>
+
+<h2>Check Premium Shipping Eligibility</h2>
+<p>Seller Central → <em>Performance → Account Health → Eligibilities → Premium Shipping Eligibility</em>.</p>
+
+<div class="note"><strong>Don't want to retry:</strong> You can remove ASINs from the Prime template in Manage Inventory and assign them to a non-Prime template to continue selling. Other non-suspended tiers remain unaffected.</div>
+`
+};
+</script>
+
+
+<script>
+PAGES['asin'] = {
+  eyebrow:'6.1 Toolbox',
+  title:'ASIN Self-Check Tool',
+  lede:'Enter ASIN, weight, dimensions, and price to instantly see the tier, speed thresholds, free return rules, and links to all 8 European marketplace product pages. All calculations run in your browser — no data is transmitted.',
+  body:`
+<div class="tool-box">
+  <h3 style="margin-top:0">Enter Product Information</h3>
+  <div class="form-g">
+    <label>ASIN<input id="t-asin" type="text" placeholder="B0XXXXXXXX" maxlength="10" autocomplete="off"></label>
+    <label>Weight (kg)<input id="t-w" type="number" step="0.1" min="0" placeholder="1.2"></label>
+    <label>Length (cm)<input id="t-l" type="number" step="0.1" min="0" placeholder="30"></label>
+    <label>Width (cm)<input id="t-wd" type="number" step="0.1" min="0" placeholder="20"></label>
+    <label>Height (cm)<input id="t-h" type="number" step="0.1" min="0" placeholder="10"></label>
+    <label>Price (incl. VAT)<input id="t-p" type="number" step="0.01" min="0" placeholder="19.90"></label>
+    <label>Primary Marketplace<select id="t-m">
+      <option value="de">Germany amazon.de</option>
+      <option value="fr">France amazon.fr</option>
+      <option value="es">Spain amazon.es</option>
+      <option value="it">Italy amazon.it (not in SFP)</option>
+      <option value="nl">Netherlands amazon.nl</option>
+      <option value="be">Belgium amazon.com.be</option>
+      <option value="pl">Poland amazon.pl</option>
+      <option value="se">Sweden amazon.se</option>
+      <option value="ie">Ireland amazon.ie</option>
+    </select></label>
+  </div>
+  <div style="display:flex; gap:10px; flex-wrap:wrap">
+    <button class="btn" onclick="runCheck()">Run Check</button>
+    <button class="btn ghost" onclick="resetCheck()">Reset</button>
+  </div>
+</div>
+
+<div id="t-out" style="display:none">
+  <h2>Results</h2>
+  <div class="res-grid" id="t-grid"></div>
+  <h3>Speed Thresholds</h3>
+  <div id="t-sp"></div>
+  <h3>8 European Marketplace Product Links</h3>
+  <p style="color:var(--muted); font-size:14px">Log in to each marketplace with a Prime customer account to verify the Prime badge, delivery promise, and featured offer status.</p>
+  <div class="mkts" id="t-links"></div>
+</div>
+`
+};
+</script>
+
+
+<script>
+PAGES['checklist'] = {
+  eyebrow:'6.2 Toolbox',
+  title:'Daily / Weekly / Monthly Checklist',
+  lede:'Checkbox state is saved in your browser and is never transmitted.',
+  body:`
+<h2>Daily</h2>
+<div class="todo">
+<label><input type="checkbox"> <span>Filter Prime orders and prioritize by Ship-by date</span></label>
+<label><input type="checkbox"> <span>Complete packing and hand off to carrier before cut-off</span></label>
+<label><input type="checkbox"> <span>Verify weight and dimensions are correct in Buy Shipping</span></label>
+<label><input type="checkbox"> <span>For non-Buy Shipping orders, remember to Confirm Shipment</span></label>
+<label><input type="checkbox"> <span>Check SFP Dashboard for any abnormal defect spikes</span></label>
+<label><input type="checkbox"> <span>Process refunds within 2 business days of receiving returns</span></label>
+</div>
+
+<h2>Weekly</h2>
+<div class="todo">
+<label><input type="checkbox"> <span>Check all five KPIs are meeting thresholds</span></label>
+<label><input type="checkbox"> <span>Download Defects Report and flag recurring problem SKUs or carriers</span></label>
+<label><input type="checkbox"> <span>Confirm this week's Prime shipment volume is on track for monthly target</span></label>
+<label><input type="checkbox"> <span>Align with carrier on pickups and any delays</span></label>
+<label><input type="checkbox"> <span>Audit cancellations: any caused by inventory sync issues?</span></label>
+</div>
+
+<h2>Monthly</h2>
+<div class="todo">
+<label><input type="checkbox"> <span>Re-verify package dimensions for all SKUs</span></label>
+<label><input type="checkbox"> <span>Review Shipping Template: is transit time still accurate? Can cut-off be pushed later?</span></label>
+<label><input type="checkbox"> <span>Check if Buy Shipping monthly volume discount thresholds are being met</span></label>
+<label><input type="checkbox"> <span>Audit Reimbursement claims</span></label>
+<label><input type="checkbox"> <span>Run a capacity stress test before peak season</span></label>
+</div>
+`
+};
+
+PAGES['roadmap'] = {
+  eyebrow:'6.3 Toolbox',
+  title:'30-Day New Seller Roadmap',
+  lede:'A 4-week progress plan from registration to graduation.',
+  body:`
+<h2>Week 1 — Preparation</h2>
+<ol class="steps">
+<li>Register for SFP in Seller Central</li>
+<li>Create a Prime Shipping Template</li>
+<li>Assign ASINs to the Prime Template</li>
+<li>Negotiate daily pickup with carrier</li>
+</ol>
+
+<h2>Week 2 — Go Live</h2>
+<ol class="steps">
+<li>Accept first Prime orders (monitor closely)</li>
+<li>Verify tracking data is uploading correctly</li>
+<li>Confirm Buy Shipping workflow is smooth</li>
+</ol>
+
+<h2>Week 3 — Ramp Up</h2>
+<ol class="steps">
+<li>Accumulate at least 25 packages per tier</li>
+<li>Review Defects Report daily</li>
+</ol>
+
+<h2>Week 4 — Push for Graduation</h2>
+<ol class="steps">
+<li>Achieve OTDR ≥ 92%, VTR ≥ 99%</li>
+<li>Plan peak season capacity</li>
+</ol>
+
+<h2>Minimum Viable Launch Checklist</h2>
+<table class="data">
+<thead><tr><th>Item</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>Amazon Professional seller account</td><td>Required</td></tr>
+<tr><td>European local warehouse or 3PL</td><td>Required</td></tr>
+<tr><td>Prime Shipping Template created</td><td>Required</td></tr>
+<tr><td>At least one integrated carrier</td><td>Strongly recommended</td></tr>
+<tr><td>Weekend shipping capability</td><td>Critical</td></tr>
+<tr><td>Handling Time default 0 days</td><td>Recommended</td></tr>
+<tr><td>ERP / OMS real-time inventory sync</td><td>Recommended</td></tr>
+<tr><td>SFP Dashboard bookmarked</td><td>Required</td></tr>
+</tbody>
+</table>
+`
+};
+</script>
+
+
+<script>
+PAGES['faq'] = {
+  eyebrow:'6.4 Toolbox',
+  title:'FAQ',
+  lede:'Six key questions sellers actually encounter.',
+  body:`
+<details class="faq"><summary>Q1. Can I run FBA and SFP simultaneously?</summary><div class="ans">
+<p>Yes. However, it is recommended to <strong>assign each ASIN to only one program</strong> to avoid inventory and shipping logic conflicts. Use SFP for heavy / high-value / fragile / custom items; use FBA for small, fast-moving items.</p>
+</div></details>
+
+<details class="faq"><summary>Q2. Can I ship from outside the EU?</summary><div class="ans">
+<p>Technically allowed, but the cross-border into EU speed threshold of 7–10 days is very strict. Shipping directly from outside Europe is nearly impossible to meet. In practice, you need a European <strong>warehouse or 3PL</strong>.</p>
+</div></details>
+
+<details class="faq"><summary>Q3. Is Amazon.it included in SFP?</summary><div class="ans">
+<p><strong>No.</strong> Italy is not part of the current new EU SFP program. Amazon has confirmed this multiple times on the official forum. Sellers who were on SFP under the old rules in IT should contact Seller Support to confirm their status.</p>
+</div></details>
+
+<details class="faq"><summary>Q4. Should I pause Prime after a warning?</summary><div class="ans">
+<p>After the second warning, it is recommended to pause. Disabling Prime means orders won't count toward performance assessment, buying you time to fix the root cause (carrier issues, cut-off time, inventory sync, etc.). Re-enable once fixed.</p>
+</div></details>
+
+<details class="faq"><summary>Q5. Amazon CS forced a refund — who pays?</summary><div class="ans">
+<p>Usually you do. However, if you believe you are not at fault, file a claim under the SFP Reimbursement Policy. For carrier-caused losses (lost or damaged packages), you can also file a separate claim with the carrier.</p>
+</div></details>
+
+<details class="faq"><summary>Q6. Trial orders not counting / badge not showing — how to troubleshoot?</summary><div class="ans">
+<p><strong>First, clarify the scenario:</strong></p>
+<ul>
+<li><strong>During trial:</strong> The badge is not supposed to show. What you need to check is whether orders are being counted in the SFP Dashboard.</li>
+<li><strong>After graduation:</strong> Orders should be Prime, and the badge should appear on the product page.</li>
+</ul>
+
+<p><strong>Scenario A — Trial orders showing 0 counted (common on smaller marketplaces like NL/PL)</strong></p>
+<ol>
+<li>Confirm the <strong>Prime Shipping Template meets marketplace requirements</strong>: nationwide coverage, Premium Shipping enabled, transit time within the tier's threshold.</li>
+<li>Confirm <strong>ASIN package dimensions and weight are filled in</strong> so the system can correctly classify the product into a tier (Extra-Large / Oversize / Standard / Low-Price).</li>
+<li>Confirm you are the <strong>featured offer (Buy Box winner)</strong>. If not, customers cannot see your Prime option and orders won't count as Prime.</li>
+<li>Distinguish between <strong>seller-side Priority shipping</strong> and <strong>customer-selected Prime shipping speed</strong>. Only the latter counts toward trial assessment.</li>
+<li>Set Handling Time to <strong>0 days</strong> (same-day shipping). On some EU marketplaces this is an implicit requirement during the trial.</li>
+<li>Confirm your carrier has <strong>ShipTrack integration</strong> or you have manually entered the correct Tracking ID in Confirm Shipment.</li>
+<li>Registering for multiple tiers during the trial is pointless — the system <strong>auto-classifies based on actual ASIN dimensions</strong>. Only select tiers you will actually ship.</li>
+</ol>
+
+<p><strong>Scenario B — Badge disappeared after graduation</strong></p>
+<ol>
+<li>Check the product page in incognito mode using a Prime customer account</li>
+<li>Confirm you are the featured offer</li>
+<li>Check that Control Prime order volume is not disabled</li>
+<li>Confirm the ASIN is assigned to the Prime template and the target region is within coverage</li>
+</ol>
+
+<p><strong>If all of the above check out and the issue persists → open a Seller Support case</strong>. If the trial is about to expire, also ask Seller Support to extend or restart the trial (they have the authority).</p>
+</div></details>
+`
+};
+
+PAGES['glossary'] = {
+  eyebrow:'6.5 Toolbox',
+  title:'Glossary',
+  lede:'Common terms and their definitions.',
+  body:`
+<table class="data">
+<thead><tr><th>Term</th><th>Abbreviation</th><th>Definition</th></tr></thead>
+<tbody>
+<tr><td>Seller Fulfilled Prime</td><td>SFP</td><td>Ship Prime orders from your own warehouse</td></tr>
+<tr><td>Product Tier</td><td>—</td><td>Extra-Large / Oversize / Standard / Low-Price</td></tr>
+<tr><td>On-Time Delivery Rate</td><td>OTDR</td><td>Threshold ≥ 92%</td></tr>
+<tr><td>Valid Tracking Rate</td><td>VTR</td><td>Threshold ≥ 99%</td></tr>
+<tr><td>Glance View</td><td>—</td><td>Page view; basis for speed metric calculations</td></tr>
+<tr><td>Handling Time</td><td>—</td><td>0 days = same-day shipping</td></tr>
+<tr><td>Cut-off Time</td><td>—</td><td>Deadline for same-day shipping</td></tr>
+<tr><td>Buy Shipping</td><td>—</td><td>Amazon's integrated shipping service: tracking, auto-confirm, OTDR protection</td></tr>
+<tr><td>Promise Extension</td><td>—</td><td>Extended delivery promise during major events; affected orders excluded from metrics</td></tr>
+<tr><td>Prime Exports</td><td>—</td><td>Cross-border Prime delivery: DE→AT/LU, ES→PT, FR→BE</td></tr>
+<tr><td>Reimbursement</td><td>—</td><td>Claim compensation when a CS-forced refund is not your fault</td></tr>
+<tr><td>SSA</td><td>SSA</td><td>Shipping Settings Automation: shows exact delivery date + OTDR protection</td></tr>
+<tr><td>Hazmat</td><td>—</td><td>Hazardous materials; Light Quantity Hazmat can use SFP but no prepaid return labels</td></tr>
+</tbody>
+</table>
+`
+};
+</script>
+
+
+<script>
+PAGES['sources'] = {
+  eyebrow:'7.1 Appendix',
+  title:'Sources',
+  lede:'Every claim is tagged with an SC: source label, referencing the official Seller Central Help Center pages. (Hidden by default; toggle via the top bar switch.)',
+  body:`
+<h2>Seller Central Backend Pages</h2>
+<table class="data">
+<thead><tr><th>Source Label</th><th>Topics Covered</th></tr></thead>
+<tbody>
+<tr><td>SC: SFP eligibility requirements</td><td>Three rules, Prime eligibility definition</td></tr>
+<tr><td>SC: Eligible product selection</td><td>Four-tier size and weight definitions</td></tr>
+<tr><td>SC: SFP trial period</td><td>Trial rules and duration</td></tr>
+<tr><td>SC: SFP trial performance metrics</td><td>Trial KPI thresholds</td></tr>
+<tr><td>SC: How to process SFP orders</td><td>Order processing workflow</td></tr>
+<tr><td>SC: Control Prime order volume</td><td>Order volume management</td></tr>
+<tr><td>SC: Performance assessment in SFP</td><td>Performance assessment and three-strike system</td></tr>
+<tr><td>SC: SFP FAQ</td><td>Cross-border scenarios, Hazmat, fallback</td></tr>
+<tr><td>SC: SFP promise extension</td><td>Promise extension applicable scenarios</td></tr>
+<tr><td>SC: Customer Service for SFP</td><td>Customer service split</td></tr>
+<tr><td>SC: Order fulfillment</td><td>Buy Shipping and carrier list</td></tr>
+<tr><td>SC: Configure shipping settings for SFP</td><td>Prime Shipping Template</td></tr>
+<tr><td>SC: Assign products to a Prime shipping template</td><td>ASIN assignment methods</td></tr>
+<tr><td>SC: Returns policy for SFP</td><td>Free return rules</td></tr>
+<tr><td>SC: Seller reimbursement policy for SFP</td><td>Reimbursement policy</td></tr>
+<tr><td>SC: SFP defects report</td><td>Defects report fields</td></tr>
+<tr><td>SC: Seller Prime programs</td><td>Speed threshold matrix (most precise)</td></tr>
+</tbody>
+</table>
+
+<h2>Official Forum Announcements</h2>
+<ul>
+<li>2024-08-23 · Low-Price now uses Standard thresholds; badging guardrails DE/FR 4d, ES 5d</li>
+<li>2024-10-01 · OTDR ≥ 92% officially in effect</li>
+<li>2024-11 – 2025 · Account-level trial, OTDR Protected label protection</li>
+<li>2025-06-29 · SFP 2025 full update (30-day trial, 3 times/year, 100 packages/month, misclassification monitoring)</li>
+</ul>
+`
+};
+
+PAGES['changelog'] = {
+  eyebrow:'7.2 Appendix',
+  title:'Changelog',
+  lede:'Version history and verification baseline for this guide.',
+  body:`
+<table class="data">
+<thead><tr><th>Version</th><th>Date</th><th>Changes</th></tr></thead>
+<tbody>
+<tr><td>2.1</td><td>2026-04-20</td><td>Removed conflict resolution principles section</td></tr>
+<tr><td>2.0</td><td>2026-04-20</td><td>Major UX overhaul: simplified design, larger type, Swiss Style</td></tr>
+<tr><td>1.0</td><td>2026-04-20</td><td>Full release: 7 chapters, 32 pages, incl. ASIN self-check tool</td></tr>
+<tr><td>0.3</td><td>2026-04-20</td><td>Applied Swiss Style design system</td></tr>
+<tr><td>0.2</td><td>2026-04-20</td><td>Backend PDFs adopted as single source of truth</td></tr>
+<tr><td>0.1</td><td>2026-04-20</td><td>Initial version (User Manual docx + external sources)</td></tr>
+</tbody>
+</table>
+
+<h2>Verification Baseline</h2>
+<ul>
+<li>Amazon Seller Central Help Center: 20 SFP-related articles</li>
+<li>Official seller forum announcements (2024-08-23 / 2024-10-01 / 2025-06-29)</li>
+<li>sell.amazon.com, sell.amazon.co.uk public pages</li>
+</ul>
+`
+};
+</script>
+
+
+<script>
+// ======================= Render & interactions =======================
+const FLAT = NAV.flatMap(s => s.pages.map(p => ({...p, sid:s.id, sIcon:s.icon, sTitle:s.title})));
+
+function renderNav(){
+  const el = document.getElementById('nav');
+  el.innerHTML = NAV.map(s => `
+    <div class="nav-group" data-g="${s.id}">
+      <button class="nav-section" onclick="toggleGrp('${s.id}')">
+        <span class="lbl"><svg class="ic"><use href="#${s.icon}"/></svg>${s.title}</span>
+        <svg class="chev"><use href="#i-chev"/></svg>
+      </button>
+      <div class="nav-children">${s.pages.map(p => `<a href="#${p.id}" data-p="${p.id}" onclick="openPage('${p.id}','${s.id}');return false;">${p.title}</a>`).join('')}</div>
+    </div>`).join('');
+}
+
+function renderPages(){
+  const el = document.getElementById('pages');
+  el.innerHTML = FLAT.map(p => {
+    const d = PAGES[p.id] || {eyebrow:p.sTitle, title:p.title, lede:'Content under construction.', body:'<p>This page will be completed soon.</p>'};
+    const i = FLAT.findIndex(x => x.id === p.id);
+    const prev = i > 0 ? FLAT[i-1] : null;
+    const next = i < FLAT.length-1 ? FLAT[i+1] : null;
+    return `
+      <article class="page" id="pg-${p.id}">
+        <div class="eyebrow">${d.eyebrow}</div>
+        <h1 class="page-title">${d.title}</h1>
+        <p class="lede">${d.lede}</p>
+        ${d.body}
+        <div class="pager">
+          ${prev ? `<a href="#${prev.id}" onclick="openPage('${prev.id}','${prev.sid}');return false;"><div class="d">← Previous</div><div class="t">${prev.title}</div></a>` : '<div></div>'}
+          ${next ? `<a class="next" href="#${next.id}" onclick="openPage('${next.id}','${next.sid}');return false;"><div class="d">Next →</div><div class="t">${next.title}</div></a>` : '<div></div>'}
+        </div>
+      </article>`;
+  }).join('');
+}
+
+function toggleGrp(sid, force){
+  const g = document.querySelector(`.nav-group[data-g="${sid}"]`);
+  if(!g) return;
+  if(force === true) g.classList.add('open');
+  else if(force === false) g.classList.remove('open');
+  else g.classList.toggle('open');
+}
+
+let current = localStorage.getItem('sfp-page') || 'what-is-sfp';
+
+function openPage(pid, sid){
+  current = pid;
+  try{ localStorage.setItem('sfp-page', pid); }catch(e){}
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const pg = document.getElementById('pg-'+pid);
+  if(pg) pg.classList.add('active');
+  document.querySelectorAll('.nav-children a').forEach(a => a.classList.remove('current'));
+  const a = document.querySelector(`.nav-children a[data-p="${pid}"]`);
+  if(a) a.classList.add('current');
+  if(sid) toggleGrp(sid, true);
+  window.scrollTo({top:0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+  if(window.mermaid){
+    const ds = document.querySelectorAll(`#pg-${pid} .mermaid:not([data-done])`);
+    if(ds.length){ try{ mermaid.init(undefined, ds); ds.forEach(d => d.setAttribute('data-done','1')); }catch(e){} }
+  }
+  if(window.innerWidth < 860) toggleSidebar(false);
+}
+
+function toggleSidebar(force){
+  const s = document.getElementById('sidebar');
+  const b = document.getElementById('backdrop');
+  const will = force === undefined ? !s.classList.contains('open') : force;
+  s.classList.toggle('open', will);
+  b.classList.toggle('show', will);
+}
+
+function filterNav(q){
+  q = (q || '').toLowerCase().trim();
+  document.querySelectorAll('.nav-group').forEach(g => {
+    const sid = g.dataset.g;
+    const s = NAV.find(x => x.id === sid);
+    const secMatch = s.title.toLowerCase().includes(q);
+    let any = false;
+    g.querySelectorAll('.nav-children a').forEach(a => {
+      const pid = a.dataset.p;
+      const p = s.pages.find(x => x.id === pid);
+      const m = !q || secMatch || p.title.toLowerCase().includes(q);
+      a.style.display = m ? '' : 'none';
+      if(m) any = true;
+    });
+    g.style.display = (q && !any && !secMatch) ? 'none' : '';
+    if(q && (any || secMatch)) g.classList.add('open');
+  });
+}
+
+function toggleSrc(on){
+  document.body.classList.toggle('show-src', on);
+  try{ localStorage.setItem('sfp-src', on ? '1' : '0'); }catch(e){}
+}
+</script>
+
+
+<script>
+// ================ ASIN self-check tool ================
+const MARKETS = [
+  {c:'de', name:'Germany',     d:'amazon.de'},
+  {c:'fr', name:'France',      d:'amazon.fr'},
+  {c:'es', name:'Spain',       d:'amazon.es'},
+  {c:'it', name:'Italy',       d:'amazon.it', excl:true},
+  {c:'nl', name:'Netherlands',  d:'amazon.nl'},
+  {c:'be', name:'Belgium',     d:'amazon.com.be'},
+  {c:'pl', name:'Poland',      d:'amazon.pl'},
+  {c:'se', name:'Sweden',      d:'amazon.se'},
+  {c:'ie', name:'Ireland',     d:'amazon.ie'},
+];
+const LP_CAP = {de:[11,'EUR'], fr:[12,'EUR'], es:[12,'EUR'], it:[12,'EUR'], nl:[12,'EUR'], be:[12,'EUR'], ie:[12,'EUR'], se:[140,'SEK'], pl:[55,'PLN']};
+
+function runCheck(){
+  const ai = document.getElementById('t-asin');
+  const asin = (ai.value||'').trim().toUpperCase();
+  const ok = /^B0[A-Z0-9]{8}$/.test(asin);
+  ai.classList.toggle('err', !!asin && !ok);
+
+  const w = parseFloat(document.getElementById('t-w').value)||0;
+  const L = parseFloat(document.getElementById('t-l').value)||0;
+  const W = parseFloat(document.getElementById('t-wd').value)||0;
+  const H = parseFloat(document.getElementById('t-h').value)||0;
+  const p = parseFloat(document.getElementById('t-p').value)||0;
+  const m = document.getElementById('t-m').value;
+  const mkt = MARKETS.find(x => x.c === m);
+
+  document.getElementById('t-out').style.display = 'block';
+
+  const hasDim = L>0 && W>0 && H>0;
+  let tier=null, girth=0, longest=0;
+  if(hasDim){
+    longest = Math.max(L,W,H);
+    const rest = [L,W,H].filter(x => x !== longest);
+    girth = longest + 2*(rest[0]+rest[1]);
+    if(w>=23 || longest>=175 || girth>360) tier='extra-large';
+    else if(w>11.9 || L>45.5 || W>34 || H>26.4) tier='oversize';
+    else {
+      const cap = LP_CAP[m];
+      tier = (cap && p>0 && p<=cap[0]) ? 'low-price' : 'standard';
+    }
+  }
+
+  const items = [];
+  if(!asin) items.push({t:'warn', k:'ASIN', v:'Not entered (optional)'});
+  else if(ok) items.push({t:'ok', k:'ASIN Format', v:asin+' ✓'});
+  else items.push({t:'err', k:'ASIN Format', v:asin+' ✗', h:'Format should be B0 + 8 alphanumeric characters'});
+
+  items.push({
+    t: mkt.excl ? 'err' : 'ok',
+    k: 'Marketplace',
+    v: mkt.name + (mkt.excl ? ' (not in SFP)' : ''),
+    h: mkt.excl ? 'Amazon.it is not part of the new SFP program' : ''
+  });
+
+  if(tier){
+    const tiers = {'extra-large':'Extra-Large','oversize':'Oversize','standard':'Standard','low-price':'Low-Price'};
+    items.push({t:'ok', k:'Product Tier', v:tiers[tier], h:`girth ${girth.toFixed(1)} cm, longest side ${longest.toFixed(1)} cm`});
+  } else {
+    items.push({t:'warn', k:'Product Tier', v:'Full dimensions required'});
+  }
+
+  // Free returns
+  if(w > 0){
+    if(['de','fr','es'].includes(m)){
+      if(w<22.6) items.push({t:'warn', k:'Free Returns', v:'Required', h:'Weight < 22.6 kg, mandatory for DE/FR/ES'});
+      else items.push({t:'ok', k:'Free Returns', v:'May be exempt (weight ≥ 22.6 kg)'});
+    } else if(['nl','pl','se','be'].includes(m)){
+      items.push({t:'warn', k:'Free Returns', v:'Category-dependent', h:'Mandatory for Apparel/Shoes/Jewelry/Watches; others depend on return reason'});
+    } else if(m === 'ie') items.push({t:'warn', k:'Free Returns', v:'Required', h:'All SFP items in Ireland require free returns'});
+    else if(m === 'it') items.push({t:'err', k:'Free Returns', v:'IT not in SFP'});
+  } else {
+    items.push({t:'warn', k:'Free Returns', v:'Please enter weight'});
+  }
+
+  if(tier === 'low-price' && p>0){
+    const cap = LP_CAP[m];
+    items.push({t:'ok', k:'Low-Price Basis', v:`Price ${p} ≤ ${cap[0]} ${cap[1]}`, h:'Based on 30-day average price (incl. VAT)'});
+  }
+
+  document.getElementById('t-grid').innerHTML = items.map(i => `
+    <div class="res ${i.t}">
+      <div class="k">${i.k}</div>
+      <div class="v">${i.v}</div>
+      ${i.h ? `<div class="h">${i.h}</div>` : ''}
+    </div>`).join('');
+
+  // Speed table
+  const sp = document.getElementById('t-sp');
+  if(tier){
+    let rows;
+    if(tier === 'oversize') rows = [['≤ 3 days','20%'],['≤ 4 days','40%'],['≤ 6 days','60%']];
+    else if(tier === 'extra-large') rows = [['≤ 4 days','10%'],['≤ 5 days','30%'],['≤ 6 days','50%']];
+    else {
+      if(m === 'de') rows = [['≤ 1 day','10%'],['≤ 2 days','45%'],['≤ 4 days','80%']];
+      else rows = [['≤ 1 day','5%'],['≤ 2 days','35%'],['≤ 4 days','70%']];
+    }
+    sp.innerHTML = `
+      <table class="sp-tbl">
+        <thead><tr><th>Target</th>${rows.map(r=>`<th>${r[0]}</th>`).join('')}</tr></thead>
+        <tbody><tr><td>Min. share</td>${rows.map(r=>`<td>${r[1]}</td>`).join('')}</tr></tbody>
+      </table>
+      <p style="font-size:13px; color:var(--muted)">Calculated by Glance Views, domestic direction. Extra-Large and Oversize thresholds are the same across all marketplaces; cross-border has separate rules.</p>
+    `;
+  } else {
+    sp.innerHTML = '<p style="color:var(--muted)">Full dimensions required to display speed thresholds.</p>';
+  }
+
+  // Links
+  const lk = document.getElementById('t-links');
+  if(ok){
+    lk.innerHTML = MARKETS.map(mm => {
+      const url = `https://www.${mm.d}/dp/${asin}`;
+      return `
+        <div class="mkt">
+          <div class="m-lbl">${mm.name}${mm.excl?' · Not in SFP':''}</div>
+          <div class="m-url">${mm.d}</div>
+          <div class="m-act">
+            <button class="btn sm ghost" onclick="window.open('${url}','_blank')">Open</button>
+            <button class="btn sm ghost" onclick="copy('${url}')">Copy</button>
+          </div>
+        </div>`;
+    }).join('');
+  } else {
+    lk.innerHTML = '<p style="color:var(--muted)">Please enter a valid ASIN first.</p>';
+  }
+
+  document.getElementById('t-out').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function resetCheck(){
+  ['t-asin','t-w','t-l','t-wd','t-h','t-p'].forEach(id => {
+    const el = document.getElementById(id);
+    if(el){ el.value = ''; el.classList.remove('err'); }
+  });
+  document.getElementById('t-out').style.display = 'none';
+}
+
+function copy(txt){
+  const done = () => showToast('Copied');
+  if(navigator.clipboard){
+    navigator.clipboard.writeText(txt).then(done).catch(fallback);
+  } else fallback();
+  function fallback(){
+    const ta = document.createElement('textarea');
+    ta.value = txt; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); done(); }catch(e){ showToast('Copy failed'); }
+    ta.remove();
+  }
+}
+
+let toastT;
+function showToast(msg){
+  let t = document.getElementById('toast');
+  if(!t){ t = document.createElement('div'); t.id='toast'; t.className='toast'; document.body.appendChild(t); }
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastT);
+  toastT = setTimeout(() => t.classList.remove('show'), 1500);
+}
+</script>
+
+
+<script>
+// ================ Boot ================
+document.addEventListener('DOMContentLoaded', () => {
+  renderNav();
+  renderPages();
+
+  // restore src toggle
+  try{ if(localStorage.getItem('sfp-src') === '1'){ document.body.classList.add('show-src'); document.querySelector('.sw input').checked = true; } }catch(e){}
+
+  // mermaid
+  if(window.mermaid){ mermaid.initialize({ startOnLoad:false, theme:'default', securityLevel:'loose', flowchart:{useMaxWidth:true, htmlLabels:true}}); }
+
+  // find initial section
+  let sid = null;
+  for(const s of NAV){ if(s.pages.some(p => p.id === current)){ sid = s.id; break; } }
+  openPage(current, sid);
+
+  // deep link
+  if(window.location.hash){
+    const id = window.location.hash.slice(1);
+    for(const s of NAV){ if(s.pages.some(p => p.id === id)){ openPage(id, s.id); break; } }
+  }
+});
+</script>
+
+</body>
+</html>
